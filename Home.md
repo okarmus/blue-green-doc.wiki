@@ -62,5 +62,8 @@ example response:
 
 4. Every service has stack identifier and listens to changes made in centralized service. In that scenario, when identifiers differ each application should gently stop background processes. It is worth mentioning that background jobs are not invoked until service receives an information that it belongs to the active stack.
 
+The bigger picture of that design could be reduced to maintaining information about the active stack and reacting when such information is updated.
+
+
 
 
