@@ -17,3 +17,5 @@ When web services with an HTTP based communication are concerned, it could be ea
 
 ![Initial state - only one (active) stack is deployed](https://www.draw.io/?scale=2#G1CrXgCYhouyJTtgn464Cz1N18NDsL2gpW)
 
+![New stack is deployed - it is yet inactive (blue)](https://www.draw.io/#G1KlqWKbl1CCqmjz556G2bmNYKhTTZOR73)
+
