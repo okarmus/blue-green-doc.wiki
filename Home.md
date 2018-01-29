@@ -48,11 +48,12 @@ In this solution, the additional infrastructure is used in order to coordinate d
 1. Services deployed as a part of the same stack share the same stack identifier. The identifier is returned via the system status endpoint.  
 
 Example Response: 
- ```{
+```{
      "stackId": "test-service-1514540944",
      "dbStatus": "HEALTHY",
      "timestamp": 1514650922330
- }```
+ }
+```
 
 2.
 
