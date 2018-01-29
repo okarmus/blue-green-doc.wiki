@@ -74,16 +74,16 @@ The bigger picture of that design could be reduced to maintaining information ab
 
 When it comes to the implementation of that solution, below technology stack might be used:
 
-* Apache Zookeeper [zookeeper](https://zookeeper.apache.org/) - as a centralized service for keeping and updating information about the currently active stack. It is accessible by any deployed service.
+* [Apache Zookeeper](https://zookeeper.apache.org/) - as a centralized service for keeping and updating information about the currently active stack. It is accessible by any deployed service.
 
-* AWS Lambda [lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) - as service for constantly checking stack identifier via system status endpoint and comparing it with the value held in Zookeeper. It can be configured to be periodically invoked using AWS Scheduled Events [scheduled events](https://docs.aws.amazon.com/lambda/latest/dg/with-scheduled-events.html) 
+* [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) - as service for constantly checking stack identifier via system status endpoint and comparing it with the value held in Zookeeper. It can be configured to be periodically invoked using [AWS Scheduled Events}(https://docs.aws.amazon.com/lambda/latest/dg/with-scheduled-events.html) 
 
-* Apache Curator [curator](https://curator.apache.org) - a Java library which acts as a client for Zookeeper. It is used in services to communicate and synchronize them with a current configuration.
+* [Apache Curator](https://curator.apache.org) - a Java library which acts as a client for Zookeeper. It is used in services to communicate and synchronize them with a current configuration.
 
-* Spark Java [spark](http://sparkjava.com/) - a light framework for making a web application. It is only needed to expose REST API and any other technology which offers the same functionality could be used as well.
+* [Spark Java](http://sparkjava.com/) - a light framework for making a web application. It is only needed to expose REST API and any other technology which offers the same functionality could be used as well.
 
-* Type-safe config [type-safe](https://github.com/lightbend/config) - for the configuration management in applications
-
-* Vavr [vavr](http://www.vavr.io/) - a Java library which provides functional extensions to standard Java structures.
+* [Type-safe config](https://github.com/lightbend/config) - for the configuration management in applications
+ 
+* [Vavr](http://www.vavr.io/) - a Java library which provides functional extensions to standard Java structures.
 
 
