@@ -19,3 +19,4 @@ When web services with an HTTP based communication are concerned, it could be ea
 
 ![New stack is deployed - it is inactive (blue), yet](https://www.draw.io/#G1KlqWKbl1CCqmjz556G2bmNYKhTTZOR73)
 
+![Stacks are switched - new version becomes active (green)](https://www.draw.io/#G1EuzdaIHV8fW0uyj1Im7sba3u8THUsvXk)
