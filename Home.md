@@ -85,12 +85,6 @@ example response:
 
 The bigger picture of that design could be reduced to maintaining information about the active stack and reacting when such information is updated.
 
-![Current configuration](https://www.draw.io/#G1wzSKnXMormXDIvr-rYm5k6_jK1E3H9UO)
-
-![New version deployed](https://www.draw.io/#G1wLkMw4MJ8XSmBRn1IDVuAbqxkPvDPD2c)
-
-![Zookeeper updated](https://www.draw.io/#G1f37uQI8bJxM2qFA3N-xlP7nGafMD8G1R)
-
 **Implementation of solution with uses cluster coordinator**
 
 When it comes to the implementation of that solution, below technology stack might be used:
@@ -108,6 +102,15 @@ When it comes to the implementation of that solution, below technology stack mig
 * [Vavr](http://www.vavr.io/) - a Java library which provides functional extensions to standard Java structures.
 
 The whole infrastructure is set up on the AWS cloud with the usage of [Ansible](https://www.ansible.com/), [Packer](https://www.packer.io/ ) and [CloudFormation](https://aws.amazon.com/cloudformation/) for provisioning.  For the purpose of this post, details regarding infrastructure and deployment are omitted. Let’s assume that the Zookeeper cluster is set up and running.
+
+
+![Current configuration](https://github.com/okarmus/blue-green-doc/blob/master/coordination_1.svg)
+
+
+![New version deployed](https://github.com/okarmus/blue-green-doc/blob/master/coordination_2.svg)
+
+
+![Zookeeper updated](https://github.com/okarmus/blue-green-doc/blob/master/coordination_3.svg)
 
 Solution disadvantages:
  * partition tolerance - what to do in case of split brains
