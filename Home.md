@@ -23,7 +23,7 @@ When web services with an HTTP based communication are concerned, it could be ea
 
 ## Possible solutions
 
-* Turning off inactive stack
+*** Turning off inactive stack**
 
 The most obvious approach to tackle the problem is to just shut-down applications for the blue stack. It will certainly disable background processing, but also, it has some drawbacks and limitations.
 
@@ -36,6 +36,8 @@ The most obvious approach to tackle the problem is to just shut-down application
  4. In case of immutable infrastructure any manipulation in already deployed nodes violates the idea of not changing anything. 
 
  5. When application is simply turned off, http requests which are handled are rigorously terminated. The client might receive a timeout or server error.
+
+Nevertheless, for some cases it is far enough to use that idea. It does not introduces any additional infrastructure or components to maintain blue-green deployment. Only deployment tool and your infrastructure provider is needed.
 
 
 
