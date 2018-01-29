@@ -88,4 +88,9 @@ When it comes to the implementation of that solution, below technology stack mig
 
 The whole infrastructure is set up on the AWS cloud with the usage of [Ansible](https://www.ansible.com/), [Packer](https://www.packer.io/ ) and [CloudFormation](https://aws.amazon.com/cloudformation/) for provisioning.  For the purpose of this post, details regarding infrastructure and deployment are omitted. Let’s assume that the Zookeeper cluster is set up and running.
 
+Solution disadvantages:
+ * partition tolerance - what to do in case of split brains
+ * maintainability of zookeeper
+ * vendor locking to AWS lambda - seriously 
+ * distributed programming is hard
 
