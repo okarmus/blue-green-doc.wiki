@@ -33,13 +33,15 @@ The most obvious approach to tackle the problem is to just shut-down application
 
  3. Deployment is more complicated, because decisions, like when to turn off application has to be made and when background jobs have to be started in new services. Deployment tool needs to take care of this problem. It might increase potential points of failures during the process. Undoubtedly, infrastructure testing is much more complex than testing application code. It makes the bulletproof releasing method harder to ensure.
 
- 4. In case of immutable infrastructure any manipulation in already deployed nodes violates the idea of not changing anything. 
+ 4. In case of immutable infrastructure, any manipulation in already deployed nodes violates the idea of not changing anything. 
 
- 5. When application is simply turned off, http requests which are handled are rigorously terminated. The client might receive a timeout or server error.
+ 5. When the application is simply turned off, HTTP requests which are handled are rigorously terminated. The client might receive a timeout or server error.
 
-Nevertheless, for some cases it is far enough to use that idea. It does not introduces any additional infrastructure or components to maintain blue-green deployment. Only deployment tool and your infrastructure provider is needed.
+Nevertheless, in some cases, it is far enough to use that idea. It does not introduce any additional infrastructure or components to maintain blue-green deployment. Only deployment tool and your infrastructure provider is needed.
 
 * **Using cluster coordinator**
+
+In this solution, the additional infrastructure is used in order to coordinate deployment and decides when background processes should be stopped or started.
 
 
 
