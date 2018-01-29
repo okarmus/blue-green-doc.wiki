@@ -15,11 +15,20 @@ When web services with an HTTP based communication are concerned, it could be ea
 **The problem is how to prevent the inactive stack from running background jobs, which uses old business logic, like processing events from message broker. What is more, we also would like to have a possibility to make a rollback to the previous version for**
 **background processing.**
 
-![Initial state - only one (active) stack is deployed](https://github.com/okarmus/blue-green-doc/blue_green_queue_1.svg)
+***
 
-![New stack is deployed - it is inactive (blue), yet](https://www.draw.io/#G1KlqWKbl1CCqmjz556G2bmNYKhTTZOR73)
 
-![Stacks are switched - new version becomes active (green)](https://www.draw.io/#G1EuzdaIHV8fW0uyj1Im7sba3u8THUsvXk)
+**Initial state - only one (active) stack is deployed**
+
+![Initial state - only one (active) stack is deployed](https://github.com/okarmus/blue-green-doc/blob/master/blue_green_queue_1.svg)
+
+**New stack is deployed - it is inactive (blue), yet**
+
+![New stack is deployed - it is inactive (blue), yet](https://github.com/okarmus/blue-green-doc/blob/master/blue_green_queue_2.svg)
+
+**Stacks are switched - new version becomes active (green)**
+
+![Stacks are switched - new version becomes active (green)](https://github.com/okarmus/blue-green-doc/blob/master/blue_green_queue_3.svg)
 
 ## Possible solutions
 
