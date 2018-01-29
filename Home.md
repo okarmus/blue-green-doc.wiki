@@ -23,7 +23,7 @@ When web services with an HTTP based communication are concerned, it could be ea
 
 ## Possible solutions
 
-*** Turning off inactive stack**
+* **Turning off inactive stack**
 
 The most obvious approach to tackle the problem is to just shut-down applications for the blue stack. It will certainly disable background processing, but also, it has some drawbacks and limitations.
 
