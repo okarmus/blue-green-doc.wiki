@@ -23,7 +23,7 @@ When web services with an HTTP based communication are concerned, it could be ea
 
 ## Possible solutions
 
-* **Turning off inactive stack**
+### Turning off inactive stack
 
 The most obvious approach to tackle the problem is to just shut-down applications for the blue stack. It will certainly disable background processing, but also, it has some drawbacks and limitations.
 
@@ -39,7 +39,7 @@ The most obvious approach to tackle the problem is to just shut-down application
 
 Nevertheless, in some cases, it is far enough to use that idea. It does not introduce any additional infrastructure or components to maintain blue-green deployment. Only deployment tool and your infrastructure provider is needed.
 
-* **Separating background jobs stack from HTTP layer**
+### Separating background jobs stack from HTTP layer
 
 Another possible solution to that problem could be a division of the system into the service responsible for serving HTTP traffic and one or more applications responsible for background jobs. With such approach a WEB part could be deployed using blue/green - load balancer will be responsible for forwarding request to active stack. Background jobs could be deployed omitting that strategy. For example, old applications will be removed before the new one is created.
 
@@ -47,11 +47,11 @@ This is the simplest solution, which does not require any additional infrastruct
 
 However, there are some drawbacks and concerns, which has to be considered:
 
-* background processes have to communicate with the web-facing service somehow. It could be done via some internal REST endpoint, but it has an impact on performance. Integration could also be done via a database, which might cause problems in the future evolution of the system.
+1. Background processes have to communicate with the web-facing service somehow. It could be done via some internal REST endpoint, but it has an impact on performance. Integration could also be done via a database, which might cause problems in the future evolution of the system.
 
-* when application responsible for handling background process is redeployed, the old version must be stopped before the new one is started. Due to that fact, there is a downtime during deployment. However, small downtime in background processes is acceptable in eventually consistent architecture
+2. when application responsible for handling background process is redeployed, the old version must be stopped before the new one is started. Due to that fact, there is a downtime during deployment. Nonetheless, small downtime in background processes is acceptable in eventually consistent architecture.
 
-* **Using cluster coordinator**
+### Using cluster coordinator
 
 In this solution, the additional infrastructure is used in order to coordinate deployment and decides when background processes should be stopped or started.
 
@@ -82,7 +82,7 @@ The bigger picture of that design could be reduced to maintaining information ab
 
 ![Zookeeper updated](https://www.draw.io/#G1f37uQI8bJxM2qFA3N-xlP7nGafMD8G1R)
 
-## Implementation of solution, which uses cluster coordinator
+**Implementation of solution with uses cluster coordinator**
 
 When it comes to the implementation of that solution, below technology stack might be used:
 
@@ -106,7 +106,7 @@ Solution disadvantages:
  * vendor locking to AWS lambda - seriously 
  * distributed programming is hard
 
-Possible improvements:
+**Possible improvements:**
 
 * notifications instead of polling
 
