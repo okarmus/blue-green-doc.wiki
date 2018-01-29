@@ -54,7 +54,6 @@ Example Response:
 >     "timestamp": 1514650922330
 > }
 
-
 2.
 
 3.
