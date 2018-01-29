@@ -47,7 +47,7 @@ In this solution, the additional infrastructure is used in order to coordinate d
 
 1. Services deployed as a part of the same stack share the same stack identifier. The identifier is returned via the system status endpoint.  
 
-Example Response: 
+example response: 
 ```
 {
      "stackId": "test-service-1514540944",
@@ -56,7 +56,7 @@ Example Response:
 }
 ```
 
-2.
+2. Additional centralized service is deployed. It is responsible for keeping information about the currently active stack identifier. Moreover, all services are able to obtain this information from centralized service. Also, it is possible to change active stack identifier and notify services about that.
 
 3.
 
