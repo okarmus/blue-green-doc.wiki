@@ -6,3 +6,5 @@
 
 When the new version is deployed we would like to prevent using the inactive stack for the live traffic. Using an old version of the application and the new one at the same time can result in some system inconsistency. It might cause unexpected errors, which can be hard to find and resolve.
 
+In case of rollback, the blue version (the previous one) should become active and it should be used for the whole production traffic. In contrast to the newest version of service which ought to be converted to the idle state and stops processing and accepting incoming requests from clients. 
+
