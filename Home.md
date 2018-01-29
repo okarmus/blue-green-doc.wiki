@@ -70,5 +70,6 @@ The bigger picture of that design could be reduced to maintaining information ab
 
 ![Zookeeper updated](https://www.draw.io/#G1f37uQI8bJxM2qFA3N-xlP7nGafMD8G1R)
 
+## Implementation of cluster coordintator solution
 
 
