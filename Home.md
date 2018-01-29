@@ -22,3 +22,5 @@ When web services with an HTTP based communication are concerned, it could be ea
 ![Stacks are switched - new version becomes active (green)](https://www.draw.io/#G1EuzdaIHV8fW0uyj1Im7sba3u8THUsvXk)
 
 ## Possible solutions
+
+* Turning off inactive stack
