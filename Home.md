@@ -64,6 +64,11 @@ example response:
 
 The bigger picture of that design could be reduced to maintaining information about the active stack and reacting when such information is updated.
 
+![Current configuration](https://www.draw.io/#G1wzSKnXMormXDIvr-rYm5k6_jK1E3H9UO)
+
+![New version deployed](https://www.draw.io/#G1wLkMw4MJ8XSmBRn1IDVuAbqxkPvDPD2c)
+
+![Zookeeper updated](https://www.draw.io/#G1f37uQI8bJxM2qFA3N-xlP7nGafMD8G1R)
 
 
 
