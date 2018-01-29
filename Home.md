@@ -58,8 +58,9 @@ example response:
 
 2. Additional centralized service is deployed. It is responsible for keeping information about the currently active stack identifier. Moreover, all services are able to obtain this information from centralized service. Also, it is possible to change active stack identifier and notify services about that.
 
-3.
+3. Another helper service asks for system status via load balancer and receives active stack identifier. It compares information in system status with the stack identifier kept in the centralized service. When both values are different, it updates centralized service with a new active stack identifier.
 
-4.
+4. Every service has stack identifier and listens to changes made in centralized service. In that scenario, when identifiers differ each application should gently stop background processes. It is worth mentioning that background jobs are not invoked until service receives an information that it belongs to the active stack.
+
 
 
