@@ -39,5 +39,7 @@ The most obvious approach to tackle the problem is to just shut-down application
 
 Nevertheless, for some cases it is far enough to use that idea. It does not introduces any additional infrastructure or components to maintain blue-green deployment. Only deployment tool and your infrastructure provider is needed.
 
+* **Using cluster coordinator**
+
 
 
