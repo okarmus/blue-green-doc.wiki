@@ -88,7 +88,7 @@ When it comes to the implementation of that solution, below technology stack mig
 
 * [Apache Zookeeper](https://zookeeper.apache.org/) - as a centralized service for keeping and updating information about the currently active stack. It is accessible by any deployed service.
 
-* [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) - as service for constantly checking stack identifier via system status endpoint and comparing it with the value held in Zookeeper. It can be configured to be periodically invoked using [AWS Scheduled Events}(https://docs.aws.amazon.com/lambda/latest/dg/with-scheduled-events.html) 
+* [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) - as service for constantly checking stack identifier via system status endpoint and comparing it with the value held in Zookeeper. It can be configured to be periodically invoked using [AWS Scheduled Events](https://docs.aws.amazon.com/lambda/latest/dg/with-scheduled-events.html) 
 
 * [Apache Curator](https://curator.apache.org) - a Java library which acts as a client for Zookeeper. It is used in services to communicate and synchronize them with a current configuration.
 
