@@ -94,3 +94,16 @@ Solution disadvantages:
  * vendor locking to AWS lambda - seriously 
  * distributed programming is hard
 
+Possible improvements:
+
+* notifications instead of polling
+
+In the proposed solution, AWS Lambda is used in order to check periodically if the new version has been deployed. Instead, Lambda could be notified about deployment/rollback using SNS. Information could be sent to SNS by the deployment tool.
+
+* waiting for all inactive listeners
+
+	There is a small possibility that for a short period of time both stacks will listen for incoming events from the queue. It might happen when new stack will be notified that it can start background jobs and the old one will not receive a message about infrastructure change. For example due to network problems. 
+
+	It could be improved by keeping information about active nodes in the Zookeeper’s ActiveNodes path. When Lambda notices the infrastructure change it might set the active stack to some undefined state. Then, the old services will stop their background process and inform Zookeeper about it. Zookeeper will remove services from ActiveNodes path. When all services are removed Zookeeper will inform some additional Lambda, which will be responsible for setting active stack identifier to the one corresponding to newly deployed stack. Causing new stack to start its background processes. 
+
+	The disadvantage of this solution is that it adds additional complexity to infrastructure and makes it more distributed with more potential points of failure.
