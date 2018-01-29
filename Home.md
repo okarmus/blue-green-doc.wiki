@@ -26,3 +26,7 @@ When web services with an HTTP based communication are concerned, it could be ea
 * Turning off inactive stack
 
 The most obvious approach to tackle the problem is to just shut-down applications for the blue stack. It will certainly disable background processing, but also, it has some drawbacks and limitations.
+
+ 1. Rollback takes more time because the inactive stack has to be started. It causes that the newest version will still work until the old one is started - it can not be stopped until the latter stack is started. A latent defect introduced in the new version will stay longer on production.
+
+
