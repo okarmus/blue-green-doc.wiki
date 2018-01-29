@@ -41,6 +41,16 @@ Nevertheless, in some cases, it is far enough to use that idea. It does not intr
 
 * **Separating background jobs stack from HTTP layer**
 
+Another possible solution to that problem could be a division of the system into the service responsible for serving HTTP traffic and one or more applications responsible for background jobs. With such approach a WEB part could be deployed using blue/green - load balancer will be responsible for forwarding request to active stack. Background jobs could be deployed omitting that strategy. For example, old applications will be removed before the new one is created.
+
+This is the simplest solution, which does not require any additional infrastructure deployed.  Moreover, there is no need to add complexity to the deployment process.
+
+However, there are some drawbacks and concerns, which has to be considered:
+
+* background processes have to communicate with the web-facing service somehow. It could be done via some internal REST endpoint, but it has an impact on performance. Integration could also be done via a database, which might cause problems in the future evolution of the system.
+
+* when application responsible for handling background process is redeployed, the old version must be stopped before the new one is started. Due to that fact, there is a downtime during deployment. However, small downtime in background processes is acceptable in eventually consistent architecture
+
 * **Using cluster coordinator**
 
 In this solution, the additional infrastructure is used in order to coordinate deployment and decides when background processes should be stopped or started.
