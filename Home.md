@@ -8,4 +8,4 @@ When the new version is deployed we would like to prevent using the inactive sta
 
 In case of rollback, the blue version (the previous one) should become active and it should be used for the whole production traffic. In contrast to the newest version of service which ought to be converted to the idle state and stops processing and accepting incoming requests from clients. 
 
-When web services with an HTTP based communication are concerned, it could be easily achieved using a load balancer. It decides to which stack the incoming traffic should be forwarded. To have a possibility to make a quick rollback, the old stack still runs in the background. It means that requests are not forwarded to inactive stack, but some background processes could still be running.
+When web services with an HTTP based communication are concerned, it could be easily achieved using a load balancer. It decides to which stack the incoming traffic should be forwarded. To have a possibility to make a quick rollback, the old stack still runs in the background. It means that requests are not forwarded to inactive stack. However, some background processes could still be running.
