@@ -15,4 +15,5 @@ When web services with an HTTP based communication are concerned, it could be ea
 **The problem is how to prevent the inactive stack from running background jobs, which uses old business logic, like processing events from message broker. What is more, we also would like to have a possibility to make a rollback to the previous version for**
 **background processing.**
 
+![sadasdsad](https://www.draw.io/?scale=2#G1CrXgCYhouyJTtgn464Cz1N18NDsL2gpW)
 
