@@ -43,5 +43,14 @@ Nevertheless, in some cases, it is far enough to use that idea. It does not intr
 
 In this solution, the additional infrastructure is used in order to coordinate deployment and decides when background processes should be stopped or started.
 
+**To make it doable, below assumptions are necessary:**
+
+1.
+
+2.
+
+3.
+
+4.
 
 
