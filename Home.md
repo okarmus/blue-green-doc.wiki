@@ -39,6 +39,8 @@ The most obvious approach to tackle the problem is to just shut-down application
 
 Nevertheless, in some cases, it is far enough to use that idea. It does not introduce any additional infrastructure or components to maintain blue-green deployment. Only deployment tool and your infrastructure provider is needed.
 
+* **Separating background jobs stack from HTTP layer**
+
 * **Using cluster coordinator**
 
 In this solution, the additional infrastructure is used in order to coordinate deployment and decides when background processes should be stopped or started.
