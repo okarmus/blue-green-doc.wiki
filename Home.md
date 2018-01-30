@@ -101,7 +101,7 @@ When it comes to the implementation of that solution, below technology stack mig
  
 * [Vavr](http://www.vavr.io/) - a Java library which provides functional extensions to standard Java structures.
 
-The whole infrastructure is set up on the AWS cloud with the usage of [Ansible](https://www.ansible.com/), [Packer](https://www.packer.io/ ) and [CloudFormation](https://aws.amazon.com/cloudformation/) for provisioning.  For the purpose of this post, details regarding infrastructure and deployment are omitted. Let’s assume that the Zookeeper cluster is set up and running.
+The whole infrastructure is set up on the AWS cloud with the usage of [Ansible](https://www.ansible.com/), [Packer](https://www.packer.io/ ) and [CloudFormation](https://aws.amazon.com/cloudformation/) for provisioning.  For the purpose of this post, details regarding infrastructure and deployment are omitted. Let’s assume that the Zookeeper is set up and running as a cluster of 3 nodes.
 
 
 ![Current configuration](https://github.com/okarmus/blue-green-doc/blob/master/coordination_1.svg)
@@ -111,6 +111,131 @@ The whole infrastructure is set up on the AWS cloud with the usage of [Ansible](
 
 
 ![Zookeeper updated](https://github.com/okarmus/blue-green-doc/blob/master/coordination_3.svg)
+
+**CloudFormation snippet for AWS Events**
+
+This event is invoked in a periodic manner to trigger AWS Lambda which will check current state of services and Zookeeper configuration.
+
+```
+ "WatchActiveClusterEventRule": {
+      "Type" : "AWS::Events::Rule",
+      "Properties" : {
+        "Description" : "Watch active cluster changes",
+        "ScheduleExpression": "rate(1 minute)",
+        "State" : "ENABLED",
+        "Targets" : [
+          {
+            "Id": "TargetLambda",
+            "Arn": "{{ zookeeper_watch_lambda_arn }}",
+            "Input": "{ \"serviceName\": \"{{ zookeeper_service_name }}\", \"statusEndpoint\": \"{{ service_status_endpoint }}\" }"
+          }
+        ]
+      }
+    },
+    "PermissionForWatchActiveClusterEventRuleToInvokeLambda": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": "{{ zookeeper_watch_lambda_arn }}",
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceArn": { "Fn::GetAtt": ["WatchActiveClusterEventRule", "Arn"] }
+      }
+    },
+
+```
+ 
+
+**Lambda code**
+
+It is wirtten in JavaScript and uses [ZKJS](https://github.com/dannycoates/zkjs) library to communicate with Zookeeper.
+Also, requests are made in asynchronous fashion.
+
+```
+var ZK = require('zkjs');
+var async = require('async');
+var request = require('request');
+
+var config = {
+    hostA: process.env.HOST_A,
+    hostB: process.env.HOST_B,
+    hostC: process.env.HOST_C,
+};
+
+var zk = new ZK({
+    hosts: [config.hostA, config.hostB, config.hostC],
+    root: '/',
+    timeout: 30000,
+    requestTimeout: 5000,
+    maxReconnectAttempts: 3,
+    retryPolicy: ZK.retry.no(),
+    retryOn: ZK.errors.RETRY_DEFAULTS
+});
+
+exports.handler = (event, context, callback) => {
+    console.log('Got event: ', event);
+
+    var statusEndpoint = event.statusEndpoint;
+    var root = event.serviceName;
+    var node = root + '/ActiveStack';
+
+    async.waterfall([
+        start,
+        getCurrentValue(node),
+        updateValueIfDifferent(node, statusEndpoint),
+        close
+    ], (err, res) => {
+        if (err) {
+            console.log('Error: ', err);
+            callback(err);
+        } else {
+            console.log('OK');
+            callback(null, 'OK');
+        }
+    });
+}
+
+function start(next) {
+    zk.start((err) => next(err));
+}
+
+function close(next) {
+    zk.close();
+    next(null);
+}
+
+function getCurrentValue(node) {
+    return (next) => {
+        zk.get(node, (err, data, zstat) => next(err, data.toString(), zstat.version));
+    };
+}
+
+function updateValueIfDifferent(node, statusEndpoint) {
+    return (currentValue, currentVersion, next) => {
+        request(statusEndpoint, (error, response, body) => {
+            if (!error) {
+                console.log('Got HTTP response with status code ', response.statusCode, ': ', body);
+
+                var newValue = JSON.parse(body).clusterId;
+
+                if (typeof newValue !== 'string') {
+                    next('New value is unknown');
+                } else if (currentValue === newValue) {
+                    console.log('Node ', node, ' is already up to date with value ', currentValue);
+                    next(null);
+                } else {
+                    console.log('Node ', node, ' is outdated with value ', currentValue, ', setting new value ', newValue);
+                    zk.set(node, newValue, currentVersion, (err) => next(err));
+                }
+            } else {
+                console.log('Failed to get system status: ', error);
+                next(response.statusCode);
+            }
+        });
+    };
+}
+
+```
+
 
 Solution disadvantages:
  * partition tolerance - what to do in case of split brains
