@@ -93,13 +93,7 @@ When it comes to the implementation of that solution, below technology stack mig
 
 * [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) - as service for constantly checking stack identifier via system status endpoint and comparing it with the value held in Zookeeper. It can be configured to be periodically invoked using [AWS Scheduled Events](https://docs.aws.amazon.com/lambda/latest/dg/with-scheduled-events.html) 
 
-* [Apache Curator](https://curator.apache.org) - a Java library which acts as a client for Zookeeper. It is used in services to communicate and synchronize them with a current configuration.
-
-* [Spark Java](http://sparkjava.com/) - a light framework for making a web application. It is only needed to expose REST API and any other technology which offers the same functionality could be used as well.
-
-* [Type-safe config](https://github.com/lightbend/config) - for the configuration management in applications
- 
-* [Vavr](http://www.vavr.io/) - a Java library which provides functional extensions to standard Java structures.
+* [Twitter ZK Util](https://github.com/twitter/util/tree/develop/util-zk) - a Scala library which acts as a client for Zookeeper. It is used in services to communicate and synchronize them with a current configuration.
 
 The whole infrastructure is set up on the AWS cloud with the usage of [Ansible](https://www.ansible.com/), [Packer](https://www.packer.io/ ) and [CloudFormation](https://aws.amazon.com/cloudformation/) for provisioning.  For the purpose of this post, details regarding infrastructure and deployment are omitted. Let’s assume that the Zookeeper is set up and running as a cluster of 3 nodes.
 
