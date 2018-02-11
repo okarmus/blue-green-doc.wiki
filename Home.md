@@ -175,8 +175,7 @@ exports.handler = (event, context, callback) => {
     console.log('Got event: ', event);
 
     var statusEndpoint = event.statusEndpoint;
-    var root = event.serviceName;
-    var node = root + '/ActiveStack';
+    var node = '/ActiveStack';
 
     async.waterfall([
         start,
@@ -217,9 +216,7 @@ function updateValueIfDifferent(node, statusEndpoint) {
 
                 var newValue = JSON.parse(body).clusterId;
 
-                if (typeof newValue !== 'string') {
-                    next('New value is unknown');
-                } else if (currentValue === newValue) {
+               if (currentValue === newValue) {
                     console.log('Node ', node, ' is already up to date with value ', currentValue);
                     next(null);
                 } else {
