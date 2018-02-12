@@ -144,7 +144,7 @@ This event is invoked in a periodic manner to trigger AWS Lambda which will chec
 It is written in JavaScript and uses [ZKJS](https://github.com/dannycoates/zkjs) library to communicate with Zookeeper.
 Also, requests are made in the asynchronous fashion.
 
-Lambda contains the information about the Zookeeper. It is invoked periodically and performs the following logic:
+Lambda is invoked periodically and performs the following logic:
 * it calls zookeeper in order to get the currently active stack identifier
 * it calls system status endpoint in order to get information about the stack identifier known to application
 * it compares both values and informs zookeeper that identifier has changed
