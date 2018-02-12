@@ -144,6 +144,8 @@ This event is invoked in a periodic manner to trigger AWS Lambda which will chec
 It is wirtten in JavaScript and uses [ZKJS](https://github.com/dannycoates/zkjs) library to communicate with Zookeeper.
 Also, requests are made in asynchronous fashion.
 
+Lambda contains the information about the DNS of ELB for all services in active stack (three services in this case: _hostA, hostB, hostC_).
+
 ```
 var ZK = require('zkjs');
 var async = require('async');
