@@ -272,6 +272,14 @@ object Monitor {
       .foreach(applyActiveStackIdChange)
   }
 
+  private def applyActiveStackIdChange(activeStackId: String): Unit = {
+    if (activeStackId == stackId) {
+      ensureBackgroundProcessesAreRunning()
+    } else {
+      gentlyStopBackgroundProcesses()
+    }
+  }
+
   private def createNodeAndMonitorOrFail(error: Throwable) =
     error match {
       case _: KeeperException.NoNodeException => createNode().onSuccess(node => monitorNode(node))
