@@ -17,18 +17,17 @@ When web services with an HTTP based communication are concerned, it could be ea
 
 ***
 
-
-**Initial state - only one (active) stack is deployed**
-
 ![Initial state - only one (active) stack is deployed](https://github.com/okarmus/blue-green-doc/blob/master/blue_green_queue_1.svg)
 
-**New stack is deployed - it is inactive (blue), yet**
+**Img 1. initial state - only one (active) stack is deployed**
 
 ![New stack is deployed - it is inactive (blue), yet](https://github.com/okarmus/blue-green-doc/blob/master/blue_green_queue_2.svg)
 
-**Stacks are switched - new version becomes active (green)**
+**Img 2. new stack is deployed - it is still inactive (blue)**
 
 ![Stacks are switched - new version becomes active (green)](https://github.com/okarmus/blue-green-doc/blob/master/blue_green_queue_3.svg)
+
+**Img 3. stacks are switched - new version becomes active (green)**
 
 ## Possible solutions
 
