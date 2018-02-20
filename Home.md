@@ -37,7 +37,7 @@ The most obvious approach to tackle the problem is to just shut-down application
 
  1. Rollback takes more time because the inactive stack has to be started. It causes that the newest version will still work until the old one is started - it can not be stopped until the latter stack is started. A latent defect introduced in the new version will stay longer on production.
 
- 2. Very often to achieve high availability, services, especially REST, are serving some kind of health check. When such service is turned off, we can’t longer monitor what its status is. If in the meantime, a machine on which our application is deployed faces some hardware issue like lack of memory it won’t be noticed. It implies that during a rollback our service won’t start and the whole failover will finish unsuccessfully
+ 2. Very often to achieve high availability, services, especially REST, are serving some kind of health check. When such service is turned off, we can’t longer monitor what its status is. If in the meantime, a machine on which our application is deployed faces some hardware issue, like lack of memory won’t be noticed. It implies that during a rollback our service won’t start and the whole failover will finish unsuccessfully
 
  3. Deployment is more complicated, because decisions, like when to turn off application has to be made and when background jobs have to be started in new services. Deployment tool needs to take care of this problem. It might increase potential points of failures during the process. Undoubtedly, infrastructure testing is much more complex than testing application code. It makes the bulletproof releasing method harder to ensure.
 
