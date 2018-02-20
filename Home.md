@@ -121,7 +121,7 @@ This event is invoked in a periodic manner to trigger AWS Lambda which will chec
           {
             "Id": "TargetLambda",
             "Arn": "{{ zookeeper_watch_lambda_arn }}",
-            "Input": "{ \"serviceName\": \"{{ zookeeper_service_name }}\", \"statusEndpoint\": \"{{ service_status_endpoint }}\" }"
+            "Input": "{ \"statusEndpoint\": \"{{ service_status_endpoint }}\" }"
           }
         ]
       }
