@@ -111,7 +111,7 @@ The whole infrastructure is set up on the AWS cloud with the usage of [Ansible](
 
 **CloudFormation snippet for AWS Events**
 
-This event is invoked in a periodic manner to trigger AWS Lambda which will check current state of services and Zookeeper configuration.
+This event is invoked in a periodic manner to trigger AWS Lambda which will check the current state of services and Zookeeper configuration.
 
 ```
  "WatchActiveClusterEventRule": {
@@ -237,7 +237,7 @@ function updateValueIfDifferent(node, statusEndpoint) {
 
 **Zookeeper monitoring code** 
 
-The example code how integration with Zookeeper could be achieved using  [Twitter ZK Util](https://github.com/twitter/util/tree/develop/util-zk). For the simplicity, configuration of variables and client has been hardcoded.
+The example code how integration with Zookeeper could be achieved using  [Twitter ZK Util](https://github.com/twitter/util/tree/develop/util-zk). For the simplicity, the configuration of variables and client has been hardcoded.
 
 ```
 import com.twitter.conversions.time._
@@ -304,11 +304,10 @@ object Monitor {
 ```
 
 Solution disadvantages:
- * partition tolerance - what to do in case of split brains
- * maintainability of zookeeper
- * vendor locking to AWS lambda - seriously 
- * distributed programming is hard
-
+ * distributed system problems
+ * additional infrastructure and need to maintain Zookeeper
+ * vendor locking to AWS lambda
+ 
 **Possible improvements:**
 
 * notifications instead of polling
