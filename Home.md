@@ -237,7 +237,7 @@ function updateValueIfDifferent(node, statusEndpoint) {
 
 **Zookeeper monitoring code** 
 
-An example of code how integration with Zookeeper could be achieved using  [Twitter ZK Util](https://github.com/twitter/util/tree/develop/util-zk). For the simplicity, configuration of variables and client has been hardcoded.
+The example code how integration with Zookeeper could be achieved using  [Twitter ZK Util](https://github.com/twitter/util/tree/develop/util-zk). For the simplicity, configuration of variables and client has been hardcoded.
 
 ```
 import com.twitter.conversions.time._
