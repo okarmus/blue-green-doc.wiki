@@ -99,11 +99,15 @@ The whole infrastructure is set up on the AWS cloud with the usage of [Ansible](
 
 ![Current configuration2](https://github.com/okarmus/blue-green-doc/blob/master/coordination_1.svg)
 
+**img 4. current configuration**
 
 ![New version deployed2](https://github.com/okarmus/blue-green-doc/blob/master/coordination_2.svg)
 
+**img 5. new version deployed**
 
 ![Zookeeper updated2](https://github.com/okarmus/blue-green-doc/blob/master/coordination_3.svg)
+
+**img 6. Zookeeper updated**
 
 **CloudFormation snippet for AWS Events**
 
