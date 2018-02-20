@@ -57,7 +57,7 @@ On the other hand, there are some drawbacks and concerns, which has to be consid
 
 1. Background processes have to communicate with the web-facing service somehow. It could be done via some internal REST endpoint, but it has an impact on performance. Integration could also be done via a database, which might cause problems in the future evolution of the system.
 
-2. when application responsible for handling background process is redeployed, the old version must be stopped before the new one is started. Due to that fact, there is a downtime during deployment. Nonetheless, small downtime in background processes is acceptable in eventually consistent architecture.
+2. When application responsible for handling background process is redeployed, the old version must be stopped before the new one is started. Due to that fact, there is a downtime during deployment. Nonetheless, small downtime in background processes is acceptable in eventually consistent architecture.
 
 ### Using cluster coordinator
 
@@ -65,7 +65,7 @@ In this solution, the additional infrastructure is used in order to coordinate d
 
 **To make it doable, below assumptions are necessary:**
 
-1. Services deployed as a part of the same stack share the same stack identifier. The identifier is returned via the system status endpoint.  
+1. Services are deployed as a part of the same stack and share the same stack identifier. The identifier is returned via the system status endpoint.  
 
 example response: 
 ```
