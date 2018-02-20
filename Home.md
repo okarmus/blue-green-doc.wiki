@@ -97,7 +97,7 @@ When it comes to the implementation of that solution, below technology stack mig
 The whole infrastructure is set up on the AWS cloud with the usage of [Ansible](https://www.ansible.com/), [Packer](https://www.packer.io/ ) and [CloudFormation](https://aws.amazon.com/cloudformation/) for provisioning.  For the purpose of this post, details regarding infrastructure and deployment are omitted. Let’s assume that the Zookeeper is set up and running as a cluster of 3 nodes.
 
 
-![Current configuration bl bal](https://github.com/okarmus/blue-green-doc/blob/master/coordination_1.svg)
+![Current configuration](https://github.com/okarmus/blue-green-doc/blob/master/coordination_1.svg)
 
 
 ![New version deployed](https://github.com/okarmus/blue-green-doc/blob/master/coordination_2.svg)
